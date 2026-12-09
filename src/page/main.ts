@@ -80,6 +80,10 @@ function wire(): void {
     const r = App.page.loadSample()
     if (!r.ok) toast(r.reason)
   })
+  $('try-sample-other').addEventListener('click', () => {
+    const r = App.page.loadSample('other-bank')
+    if (!r.ok) toast(r.reason)
+  })
   $('app').addEventListener('click', e => {
     const t = e.target as HTMLElement
     if (t.dataset.act === 'reset') App.page.reset()

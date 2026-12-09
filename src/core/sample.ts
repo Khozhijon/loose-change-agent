@@ -1,4 +1,4 @@
-import {toCsv} from './csv.ts'
+import {parseDelimited, toCsv} from './csv.ts'
 import {fromDay, toDay} from './dates.ts'
 import type {Day} from './types.ts'
 
@@ -119,4 +119,23 @@ export function sampleStatement(): string {
     return `${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}/${y}`
   }
   return toCsv([['Date', 'Description', 'Amount'], ...rows.map(r => [date(r.day), r.text, (r.cents / 100).toFixed(2)])])
+}
+
+/**
+ * The same invented lines written the way another bank writes them: ISO dates, separate Debit and
+ * Credit columns and a running balance. It exists to show that the import reads a
+ * second layout, and the tests check that it gives the same loose change as the first.
+ */
+export function sampleStatementOtherBank(): string {
+  const [, ...lines] = parseDelimited(sampleStatement(), ',')
+  let balance = 250000 // cents, the opening balance of the invented account
+  const body = lines.map(([dateCell, text, amountCell]) => {
+    const [mm, dd, yyyy] = dateCell!.split('/')
+    const cents = Math.round(Number(amountCell) * 100)
+    balance += cents
+    const debit = cents < 0 ? (-cents / 100).toFixed(2) : ''
+    const credit = cents > 0 ? (cents / 100).toFixed(2) : ''
+    return [`${yyyy}-${mm}-${dd}`, text!, debit, credit, (balance / 100).toFixed(2)]
+  })
+  return toCsv([['Transaction Date', 'Description', 'Debit', 'Credit', 'Running Balance'], ...body])
 }

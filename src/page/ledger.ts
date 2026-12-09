@@ -9,7 +9,7 @@ import {importStatement} from '../core/csv.ts'
 import {formatDay, isoDay, toDay} from '../core/dates.ts'
 import {money} from '../core/money.ts'
 import {findRecurring, perYear, upcoming} from '../core/recurring.ts'
-import {sampleStatement} from '../core/sample.ts'
+import {sampleStatement, sampleStatementOtherBank} from '../core/sample.ts'
 import {summarise, type Summary} from '../core/summary.ts'
 import type {Alert, CategoryId, Cents, Day, ImportResult, Recurring, Txn, Verdict} from '../core/types.ts'
 
@@ -80,7 +80,8 @@ export class Ledger {
     return {ok: true, lines: imported.txns.length, skipped: imported.skipped.length}
   }
 
-  loadSample(): {ok: true; lines: number; skipped: number} | Refusal {
+  loadSample(layout: 'default' | 'other-bank' = 'default'): {ok: true; lines: number; skipped: number} | Refusal {
+    if (layout === 'other-bank') return this.loadCsv(sampleStatementOtherBank(), 'sample-other-bank.csv (invented data, another bank\'s layout)')
     return this.loadCsv(sampleStatement(), 'sample-statement.csv (invented data)')
   }
 

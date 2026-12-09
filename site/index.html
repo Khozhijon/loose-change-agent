@@ -33,7 +33,7 @@
         <p class="hint">CSV from any bank. The file is read by your browser and never uploaded.</p>
         <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
       </div>
-      <p class="or">No statement to hand? <button type="button" class="btn primary" id="try-sample">Try the sample statement</button></p>
+      <p class="or">No statement to hand? <button type="button" class="btn primary" id="try-sample">Try the sample statement</button> <button type="button" class="btn quiet" id="try-sample-other">or the same lines in another bank's layout</button></p>
       <p class="error" id="start-error" role="alert" hidden></p>
     </div>
     <ol class="steps" aria-label="How it works">
@@ -61,7 +61,7 @@
 
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask Loose Change</h2>
-    <p>Try “Load the sample statement and tell me what looks off.” The assistant reads the statement through tools, so every figure it gives comes from the page.</p>
+    <p>The page works with no key. To try the assistant, paste a free key under the AI model settings below, then ask: “Load the sample statement and tell me what looks off.” The assistant reads the statement through tools, so every figure it gives comes from the page.</p>
     <p class="assistant-note">Your messages and the cleaned statement data the assistant asks for go to the AI provider you choose in the settings below, not to this site. Anything that cannot be undone, such as saving a report, asks you first.</p>
     <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
     <div id="agent-app">

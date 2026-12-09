@@ -6,7 +6,7 @@ Then an assistant, running in your browser on **your own AI key**, answers quest
 rules do not know, and can save a report. Other agent websites can call it too.
 
 **Live site:** https://khozhijon.github.io/loose-change-agent/ (press "Try the sample statement", then ask the assistant)
-**Network address (for other agent sites):** `https://khozhijon.github.io/loose-change-agent/loose_change_agent`
+**Network file (for other agent sites):** `https://khozhijon.github.io/loose-change-agent/loose_change_agent.network.json` (callers can also use `https://khozhijon.github.io/loose-change-agent/loose_change_agent`, which the runtime resolves to this file)
 **Demo caller (another agentic site that uses this one):** https://khozhijon.github.io/loose-change-agent/pocketbook/
 
 Lead developer: Khozhijon. I led the project from idea to submission and directed an AI pair-programmer (Claude Code) that helped write the code, which I reviewed and tested. See [Credits and licences](#credits-and-licences).
@@ -36,7 +36,7 @@ and the Submission Requirements:
 | --- | --- |
 | Public data-only agent network (Neuro SAN, resolved JSON) | [`site/loose_change_agent.network.json`](site/loose_change_agent.network.json), source [`site/loose_change_agent.hocon`](site/loose_change_agent.hocon) |
 | Manifest with network, front agent, router, peer policy | [`site/agent-manifest.json`](site/agent-manifest.json), [`site/links.json`](site/links.json), `.well-known/nsdeploy*.json` |
-| Browser runtime | [`site/runtime/`](site/runtime/) (nsDeploy-derived runtime from the agentic-web repo, unchanged) |
+| Browser runtime | [`site/runtime/`](site/runtime/) (nsDeploy-derived runtime copied from the agentic-web repo) |
 | Interface to use the network | the chat under the page; the page's own buttons use the same code |
 | Interface for the visitor's LLM and key (BYOK) | the runtime's "AI model settings": Google AI Studio, OpenAI, Anthropic, OpenRouter, Otari, Groq or a local model. The site pays for no model calls. |
 | Agent network interacts with the website | five page tools (below) |
@@ -95,7 +95,7 @@ Google AI Studio has a free tier (tested with `models/gemini-3.1-flash-lite`; th
 npm install
 npm run build        # bundles src/ into site/
 npm run network      # builds and checks the network JSON and the bridge
-npm test             # type-check and 14 tests
+npm test             # type-check and 15 tests
 npm run serve        # http://127.0.0.1:8080/
 ```
 
@@ -141,5 +141,5 @@ visitor's own assistant places merchants, and the visitor can see and undo each 
   and nsDeploy, Apache License 2.0 (see `LICENSE-agentic-web-APACHE-2.0.txt` and `site/runtime/LICENSE.txt`), used
   unchanged. Neuro SAN is the agent-network format.
 - `src/core/`: from Loose Change, MIT, by the same author.
-- Lead developer: Khozhijon. I led the project from idea to submission and directed an AI pair-programmer (Claude Code) that helped write the code, which I reviewed and tested.
+- Lead developer and credits: see the note at the top of this file.
 - Loose Change does not give financial advice. It adds up what a statement already says.

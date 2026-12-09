@@ -11,6 +11,17 @@ function sample(): Ledger {
   return l
 }
 
+test('another bank\'s layout of the same sample reads the same lines and gives the same loose change', () => {
+  const first = sample().snapshot() as any
+  const other = new Ledger()
+  const r = other.loadSample('other-bank')
+  assert.equal(r.ok, true)
+  assert.equal(r.skipped, 0)
+  const second = other.snapshot() as any
+  assert.equal(Math.round(second.looseChangePerYearUsd), Math.round(first.looseChangePerYearUsd))
+  assert.equal(second.alerts.length, first.alerts.length)
+})
+
 test('the sample statement gives the same loose change as the original Loose Change page', () => {
   const l = sample()
   const snap = l.snapshot() as any
